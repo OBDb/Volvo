@@ -1012,7 +1012,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "D900"}, "freq": 1,
   "signals": [
-    {"id": "VOLVO_AC_P", "path": "Engine", "fmt": { "len": 16, "max": 13107, "div": 5, "unit": "kilopascal" }, "name": "Air conditioning pressure"}
+    {"id": "VOLVO_AC_P_V2", "path": "Engine", "fmt": { "len": 16, "max": 13107, "div": 5, "unit": "kilopascal" }, "name": "Air conditioning pressure"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "D909"}, "freq": 1,
   "signals": [
@@ -1088,7 +1088,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "D9DC"}, "freq": 5,
   "signals": [
-    {"id": "VOLVO_EOT", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.14, "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
+    {"id": "VOLVO_EOT_V2", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.14, "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "D9E4"}, "freq": 1,
   "signals": [
@@ -1216,7 +1216,7 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "EF4E"}, "freq": 1,
   "signals": [
-    {"id": "VOLVO_EOP", "path": "Engine", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Engine oil pressure"}
+    {"id": "VOLVO_EOP_V2", "path": "Engine", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Engine oil pressure"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "EF51"}, "freq": 1,
   "signals": [
@@ -1276,11 +1276,11 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F6A3"}, "freq": 1,
   "signals": [
-    {"id": "VOLVO_MIS_2", "path": "Engine", "fmt": {"bix": 96, "len": 8, "max": 255, "unit": "scalar" }, "name": "Cylinder 2 misfire"}
+    {"id": "VOLVO_MIS_2_V2", "path": "Engine", "fmt": {"bix": 96, "len": 8, "max": 255, "unit": "scalar" }, "name": "Cylinder 2 misfire"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F6A4"}, "freq": 1,
   "signals": [
-    {"id": "VOLVO_MIS_3", "path": "Engine", "fmt": {"bix": 96, "len": 8, "max": 255, "unit": "scalar" }, "name": "Cylinder 3 misfire"}
+    {"id": "VOLVO_MIS_3_V2", "path": "Engine", "fmt": {"bix": 96, "len": 8, "max": 255, "unit": "scalar" }, "name": "Cylinder 3 misfire"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "F6A5"}, "freq": 1,
   "signals": [
@@ -1594,7 +1594,7 @@
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "6075"}, "freq": 1,
   "signals": [
-    {"id": "VOLVO_EQA_HV_V", "path": "Battery", "fmt": { "len": 16, "max": 100, "mul": 25, "div": 1000, "unit": "volts" }, "name": "HV battery voltage"}
+    {"id": "VOLVO_EQA_HV_V", "path": "Battery", "fmt": { "len": 16, "max": 100, "mul": 25, "div": 1000, "unit": "volts" }, "name": "HV battery voltage", "suggestedMetric": "tractionBatteryVoltage"}
   ]},
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "6502"}, "freq": 1,
   "signals": [
@@ -1603,6 +1603,10 @@
 { "hdr": "7E5", "dbg": true, "cmd": {"22": "6504"}, "freq": 1,
   "signals": [
     {"id": "VOLVO_EQA_SERVICE_DIST", "path": "Engine", "fmt": { "len": 16, "max": 65535, "unit": "kilometers" }, "name": "Distance to next service"}
+  ]},
+{ "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "2006"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_KLEMME_87_FEEDBACK", "path": "Engine", "fmt": { "len": 16, "max": 1279, "mul": 19531, "div": 1000000, "unit": "volts" }, "name": "Terminal 87 feedback"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "2041"}, "freq": 60,
   "signals": [
@@ -1614,7 +1618,7 @@
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "2047"}, "freq": 60,
   "signals": [
-    {"id": "VOLVO_ED_COOLANT_T", "path": "Engine", "fmt": { "len": 16, "max": 8191.875, "div": 8, "unit": "celsius" }, "name": "Coolant temperature"}
+    {"id": "VOLVO_ED_COOLANT_T", "path": "Engine", "fmt": { "len": 16, "max": 8191.875, "div": 8, "unit": "celsius" }, "name": "Coolant temperature", "suggestedMetric": "engineCoolantTemperature"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "2308"}, "freq": 60,
   "signals": [
@@ -1627,6 +1631,10 @@
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "230A"}, "freq": 60,
   "signals": [
     {"id": "VOLVO_ED_PUMP_T", "path": "Engine", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Coolant pump temperature"}
+  ]},
+{ "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "3008"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_KLEMME_15_STAT", "path": "Engine", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "offon" }, "name": "Terminal 15 status"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "6308"}, "freq": 600,
   "signals": [
@@ -1643,6 +1651,10 @@
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "6321"}, "freq": 600,
   "signals": [
     {"id": "VOLVO_ED_HEATER_HOURS", "path": "Stats", "fmt": { "len": 16, "max": 65535, "unit": "hours" }, "name": "Battery heater operating time"}
+  ]},
+{ "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "D027"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_KLEMME_87_STAT", "path": "Engine", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "offon" }, "name": "Terminal 87 status"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "D032"}, "freq": 60,
   "signals": [
@@ -1674,11 +1686,11 @@
   ]},
 { "hdr": "7E7", "rax": "7EF", "fcm1": true, "dbg": true, "cmd": {"22": "0203"}, "freq": 5,
   "signals": [
-    {"id": "VOLVO_ED_HV_A", "path": "Battery", "fmt": { "len": 16, "max": 1023.9687, "min": -1024, "div": 32, "sign": true, "unit": "amps" }, "name": "HV battery current"}
+    {"id": "VOLVO_ED_HV_A", "path": "Battery", "fmt": { "len": 16, "max": 1023.9687, "min": -1024, "div": 32, "sign": true, "unit": "amps" }, "name": "HV battery current", "suggestedMetric": "tractionBatteryCurrent"}
   ]},
 { "hdr": "7E7", "rax": "7EF", "fcm1": true, "dbg": true, "cmd": {"22": "0204"}, "freq": 10,
   "signals": [
-    {"id": "VOLVO_ED_HV_V", "path": "Battery", "fmt": {"bix": 64, "len": 16, "max": 1023.9843, "div": 64, "unit": "volts" }, "name": "HV battery voltage"}
+    {"id": "VOLVO_ED_HV_V", "path": "Battery", "fmt": {"bix": 64, "len": 16, "max": 1023.9843, "div": 64, "unit": "volts" }, "name": "HV battery voltage", "suggestedMetric": "tractionBatteryVoltage"}
   ]},
 { "hdr": "7E7", "rax": "7EF", "fcm1": true, "dbg": true, "cmd": {"22": "0207"}, "freq": 60,
   "signals": [
@@ -1865,7 +1877,7 @@
   ]},
 { "hdr": "D016", "rax": "1EC60E80", "pri": "1D", "tst": "30", "fcm1": true, "dbg": true, "cmd": {"22": "EE34"}, "freq": 1,
   "signals": [
-    {"id": "VOLVO_AC_P_D016", "path": "Engine", "fmt": { "len": 16, "max": 65534, "min": -65536, "mul": 2, "sign": true, "unit": "kilopascal" }, "name": "Air conditioning pressure"}
+    {"id": "VOLVO_AC_P", "path": "Engine", "fmt": { "len": 16, "max": 65534, "min": -65536, "mul": 2, "sign": true, "unit": "kilopascal" }, "name": "Air conditioning pressure"}
   ]},
 { "hdr": "D016", "rax": "1EC60E80", "pri": "1D", "tst": "30", "fcm1": true, "dbg": true, "cmd": {"22": "EE36"}, "freq": 5,
   "signals": [
@@ -1873,7 +1885,7 @@
   ]},
 { "hdr": "D016", "rax": "1EC60E80", "pri": "1D", "tst": "30", "fcm1": true, "dbg": true, "cmd": {"22": "EE37"}, "freq": 1,
   "signals": [
-    {"id": "VOLVO_EOP_D016", "path": "Engine", "fmt": { "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "kilopascal" }, "name": "Engine oil pressure"}
+    {"id": "VOLVO_EOP", "path": "Engine", "fmt": { "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "kilopascal" }, "name": "Engine oil pressure"}
   ]},
 { "hdr": "D016", "rax": "1EC60E80", "pri": "1D", "tst": "30", "fcm1": true, "dbg": true, "cmd": {"22": "EE38"}, "freq": 5,
   "signals": [
@@ -1881,7 +1893,7 @@
   ]},
 { "hdr": "D016", "rax": "1EC60E80", "pri": "1D", "tst": "30", "fcm1": true, "dbg": true, "cmd": {"22": "EE3E"}, "freq": 1,
   "signals": [
-    {"id": "VOLVO_CHG_AIR_P", "path": "Battery", "fmt": { "len": 16, "max": 511, "mul": 0.007812, "unit": "kilopascal" }, "name": "Charge air pressure", "suggestedMetric": "absoluteBoostPressure"}
+    {"id": "VOLVO_CHG_AIR_P", "path": "Battery", "fmt": { "len": 16, "max": 511, "mul": 0.007812, "unit": "kilopascal" }, "name": "Charge air pressure"}
   ]},
 { "hdr": "D016", "rax": "1EC60E80", "pri": "1D", "tst": "30", "fcm1": true, "dbg": true, "cmd": {"22": "EE40"}, "freq": 5,
   "signals": [
@@ -1909,6 +1921,7 @@
   ]},
 { "hdr": "D016", "rax": "1EC60E80", "pri": "1D", "tst": "30", "fcm1": true, "dbg": true, "cmd": {"22": "EE58"}, "freq": 5,
   "signals": [
+    {"id": "VOLVO_EOT",      "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.14, "unit": "celsius" }, "name": "Engine oil temperature"},
     {"id": "VOLVO_EOT_D016", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.14, "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
   ]},
 { "hdr": "D016", "rax": "1EC60E80", "pri": "1D", "tst": "30", "fcm1": true, "dbg": true, "cmd": {"22": "EE62"}, "freq": 0.25,
@@ -1923,8 +1936,8 @@
 { "hdr": "D016", "rax": "1EC60E80", "pri": "1D", "tst": "30", "fcm1": true, "dbg": true, "cmd": {"22": "EF71"}, "freq": 1,
   "signals": [
     {"id": "VOLVO_HIGH_V_MOTOR_CLT_PMP", "path": "Engine", "fmt": {           "len": 8,  "max": 127,   "min": -128, "sign": true, "unit": "rpm"    }, "name": "High voltage motor coolant pump"},
-    {"id": "VOLVO_MIS_3_D016",           "path": "Engine", "fmt": {"bix": 16, "len": 16, "max": 65535,                            "unit": "scalar" }, "name": "Misfires, cylinder 3"},
-    {"id": "VOLVO_MIS_2_D016",           "path": "Engine", "fmt": {"bix": 32, "len": 16, "max": 65535,                            "unit": "scalar" }, "name": "Misfires, cylinder 2"}
+    {"id": "VOLVO_MIS_3",                "path": "Engine", "fmt": {"bix": 16, "len": 16, "max": 65535,                            "unit": "scalar" }, "name": "Misfires, cylinder 3"},
+    {"id": "VOLVO_MIS_2",                "path": "Engine", "fmt": {"bix": 32, "len": 16, "max": 65535,                            "unit": "scalar" }, "name": "Misfires, cylinder 2"}
   ]},
 { "hdr": "D016", "rax": "1EC60E80", "pri": "1D", "tst": "30", "fcm1": true, "dbg": true, "cmd": {"22": "EF73"}, "freq": 1,
   "signals": [
@@ -1955,8 +1968,8 @@
   ]},
 { "hdr": "D016", "rax": "1EC64E80", "pri": "1D", "tst": "32", "fcm1": true, "dbg": true, "cmd": {"22": "D900"}, "freq": 5,
   "signals": [
-    {"id": "VOLVO_ATF_T_D016",   "path": "Transmission", "fmt": { "len": 16, "max": 32767000, "min": -32768000, "mul": 1000,            "sign": true, "unit": "celsius" }, "name": "Transmission fluid temperature", "suggestedMetric": "transmissionFluidTemperature"},
-    {"id": "VOLVO_ATF_T_D016_2", "path": "Transmission", "fmt": { "len": 16, "max": 3276.7,   "min": -3276.8,                "div": 10, "sign": true, "unit": "celsius" }, "name": "Transmission fluid temperature", "suggestedMetric": "transmissionFluidTemperature"}
+    {"id": "VOLVO_ATF_T_D016_2", "path": "Transmission", "fmt": { "len": 16, "max": 3276.7,   "min": -3276.8,                "div": 10, "sign": true, "unit": "celsius" }, "name": "Transmission fluid temperature"},
+    {"id": "VOLVO_ATF_T_D016",   "path": "Transmission", "fmt": { "len": 16, "max": 32767000, "min": -32768000, "mul": 1000,            "sign": true, "unit": "celsius" }, "name": "Transmission fluid temperature", "suggestedMetric": "transmissionFluidTemperature"}
   ]},
 { "hdr": "D016", "rax": "1EC64E80", "pri": "1D", "tst": "32", "fcm1": true, "dbg": true, "cmd": {"22": "D90D"}, "freq": 5,
   "signals": [
@@ -2125,7 +2138,7 @@
   ]},
 { "hdr": "D016", "rax": "1EC6AE80", "pri": "1D", "tst": "35", "fcm1": true, "dbg": true, "cmd": {"22": "496D"}, "freq": 1,
   "signals": [
-    {"id": "VOLVO_HVBAT_ST_HEALTH", "path": "Battery", "fmt": { "len": 32, "max": 42949672, "div": 100, "unit": "percent" }, "name": "High voltage battery state of health", "suggestedMetric": "stateOfHealth"}
+    {"id": "VOLVO_HVBAT_ST_HEALTH", "path": "Battery", "fmt": { "len": 32, "max": 42949672, "div": 100, "unit": "percent" }, "name": "High voltage battery state of health"}
   ]},
 { "hdr": "D016", "rax": "1EC6AE80", "pri": "1D", "tst": "35", "fcm1": true, "dbg": true, "cmd": {"22": "497C"}, "freq": 1,
   "signals": [
@@ -2174,7 +2187,7 @@
   ]},
 { "hdr": "D016", "rax": "1EC6EE80", "pri": "1D", "tst": "37", "fcm1": true, "dbg": true, "cmd": {"22": "9861"}, "freq": 1,
   "signals": [
-    {"id": "VOLVO_HIGH_V_SYSTEM_V2", "path": "Engine", "fmt": { "len": 16, "max": 3316, "min": -3236, "div": 10, "add": 40, "sign": true, "unit": "amps" }, "name": "High voltage system current"}
+    {"id": "VOLVO_HIGH_V_SYSTEM_16", "path": "Engine", "fmt": { "len": 16, "max": 3316, "min": -3236, "div": 10, "add": 40, "sign": true, "unit": "amps" }, "name": "High voltage system current"}
   ]},
 { "hdr": "D016", "rax": "1EC6EE80", "pri": "1D", "tst": "37", "fcm1": true, "dbg": true, "cmd": {"22": "DD01"}, "freq": 30,
   "signals": [
@@ -2231,6 +2244,7 @@
   ]},
 { "hdr": "D018", "rax": "1F002E80", "pri": "1D", "tst": "01", "fcm1": true, "dbg": true, "cmd": {"22": "61BB"}, "freq": 30,
   "signals": [
+    {"id": "VOLVO_ODO_18", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer"},
     {"id": "VOLVO_ODO_V2", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
 { "hdr": "D018", "rax": "1F002E80", "pri": "1D", "tst": "01", "fcm1": true, "dbg": true, "cmd": {"22": "D903"}, "freq": 30,
