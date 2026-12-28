@@ -439,6 +439,10 @@
   "signals": [
     {"id": "VOLVO_ODO_DDM_MS_CAN", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
+{ "hdr": "740", "rax": "760", "fcm1": true, "dbg": true, "cmd": {"22": "4B04"}, "freq": 0.25,
+  "signals": [
+    {"id": "VOLVO_VSS_V2", "path": "Movement", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "kilometersPerHour" }, "name": "Vehicle speed", "suggestedMetric": "speed"}
+  ]},
 { "hdr": "741", "dbg": true, "cmd": {"22": "A4A7"}, "freq": 1,
   "signals": [
     {"id": "VOLVO_PASSENGER_DOOR_REAR_X", "path": "Doors", "fmt": { "len": 16, "max": 655, "div": 100, "unit": "volts" }, "name": "Passenger door rear mirror x-axis"}
@@ -533,6 +537,30 @@
 { "hdr": "756", "dbg": true, "cmd": {"22": "DD01"}, "freq": 30,
   "signals": [
     {"id": "VOLVO_ODO_PBM", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+  ]},
+{ "hdr": "75A", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "2004"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_INVERTER_HV_V", "path": "Battery", "fmt": { "len": 16, "max": 2047, "div": 32, "unit": "volts" }, "name": "High-voltage system voltage at the power electronics"}
+  ]},
+{ "hdr": "75A", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "7001"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_CLT_FAN", "path": "Climate", "fmt": { "len": 8, "max": 255, "unit": "percent" }, "name": "Coolant fan duty"}
+  ]},
+{ "hdr": "75A", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "700E"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_INVERTER_T", "path": "Drivetrain", "fmt": { "len": 24, "max": 32727, "min": -40, "mul": 19531, "div": 10000000, "add": -40, "unit": "celsius" }, "name": "Power electronics temperature"}
+  ]},
+{ "hdr": "75A", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "700F"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_STATOR_T_1", "path": "Drivetrain", "fmt": { "len": 24, "max": 32727, "min": -40, "mul": 19531, "div": 10000000, "add": -40, "unit": "celsius" }, "name": "Electric motor stator temperature, sensor 1"}
+  ]},
+{ "hdr": "75A", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "7010"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_STATOR_T_2", "path": "Drivetrain", "fmt": { "len": 24, "max": 32727, "min": -40, "mul": 19531, "div": 10000000, "add": -40, "unit": "celsius" }, "name": "Electric motor stator temperature, sensor 2"}
+  ]},
+{ "hdr": "75A", "rax": "77E", "fcm1": true, "dbg": true, "cmd": {"22": "7033"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_DCDC_HV_V", "path": "Battery", "fmt": { "len": 16, "max": 32767, "div": 2, "unit": "volts" }, "name": "High-voltage system voltage at the DC/DC converter"}
   ]},
 { "hdr": "760", "dbg": true, "cmd": {"22": "2B00"}, "freq": 0.25,
   "signals": [
@@ -998,9 +1026,33 @@
     {"id": "VOLVO_SOH",      "path": "Battery", "fmt": {"bix": 64, "len": 8,  "max": 127.5,                       "div": 2,                 "unit": "percent"     }, "name": "State of health",              "suggestedMetric": "stateOfHealth"},
     {"id": "VOLVO_BMS_ODO",  "path": "Trips",   "fmt": {"bix": 72, "len": 32, "max": 4294967295,                                            "unit": "kilometers"  }, "name": "Distance, battery controller"}
   ]},
+{ "hdr": "79B", "rax": "7BB", "fcm1": true, "dbg": true, "cmd": {"22": "0209"}, "freq": 60,
+  "signals": [
+    {"id": "VOLVO_ISO_R",       "path": "Battery", "fmt": {"bix": 8,  "len": 16, "max": 65535, "unit": "kiloohms" }, "name": "Isolation resistance, whole car"},
+    {"id": "VOLVO_ISO_R_HVBAT", "path": "Battery", "fmt": {"bix": 24, "len": 16, "max": 65535, "unit": "kiloohms" }, "name": "Isolation resistance, high-voltage battery"},
+    {"id": "VOLVO_ISO_R_HV",    "path": "Battery", "fmt": {"bix": 40, "len": 16, "max": 65535, "unit": "kiloohms" }, "name": "Isolation resistance, high-voltage system"}
+  ]},
 { "hdr": "7C0", "dbg": true, "cmd": {"22": "D904"}, "freq": 1,
   "signals": [
     {"id": "VOLVO_M3_ADM_ADDITIVE_PMP", "path": "Engine", "fmt": {"bix": 7, "len": 1, "max": 1, "unit": "offon" }, "name": "Diesel particulate filter additive pump"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0163"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_BOOST_AIR_T_V2", "path": "Engine", "fmt": {"bix": 48,  "len": 16, "max": 6280,  "min": -273,   "div": 10, "add": -273.1,               "unit": "celsius" }, "name": "Boost air temperature"},
+    {"id": "VOLVO_BOOST_P_V2",     "path": "Engine", "fmt": {"bix": 120, "len": 16, "max": 32767, "min": -32768,                           "sign": true, "unit": "unknown" }, "name": "Boost pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0168"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_EXH_BACK_P", "path": "Engine", "fmt": {            "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "unknown" }, "name": "Exhaust back pressure"},
+    {"id": "VOLVO_DPF_DIFF_P", "path": "Engine", "fmt": {"bix": 320, "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "unknown" }, "name": "Diesel particulate filter differential pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "016B"}, "freq": 30,
+  "signals": [
+    {"id": "VOLVO_ODO_V2", "path": "Trips", "fmt": {"bix": 288, "len": 16, "max": 131070, "mul": 2, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "016F"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_FUEL_T_V2", "path": "Fuel", "fmt": {"bix": 128, "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273, "unit": "celsius" }, "name": "Fuel temperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "033E"}, "freq": 1,
   "signals": [
@@ -1010,9 +1062,129 @@
   "signals": [
     {"id": "VOLVO_BOOST_AIR_T_7E0", "path": "Engine", "fmt": { "len": 8, "max": 119, "min": -40, "mul": 5, "div": 8, "add": -40, "unit": "celsius" }, "name": "Boost air temperature"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0444"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_DPF_LOAD", "path": "Emissions", "fmt": { "len": 16, "max": 9362, "div": 7, "unit": "percent" }, "name": "Particulate filter fill level"}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0707"}, "freq": 1,
   "signals": [
     {"id": "VOLVO_GRILL_SHUTTER_OPEN", "path": "Engine", "fmt": { "len": 8, "max": 100, "mul": 20, "div": 51, "unit": "percent" }, "name": "Grill shutter open"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "140C"}, "freq": 0.25,
+  "signals": [
+    {"id": "VOLVO_GEAR_140C", "path": "Transmission", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Transmission gear, raw code"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "1414"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_FLI_1414", "path": "Fuel", "fmt": { "len": 8, "max": 255, "unit": "liters" }, "name": "Fuel tank level", "suggestedMetric": "fuelTankLevel"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2001"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_ECT", "path": "Engine", "fmt": { "len": 16, "max": 6280.5, "min": -273, "div": 10, "add": -273, "unit": "celsius" }, "name": "Engine coolant temperature", "suggestedMetric": "engineCoolantTemperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2002"}, "freq": 0.25,
+  "signals": [
+    {"id": "VOLVO_RPM", "path": "Engine", "fmt": { "len": 16, "max": 16383.75, "div": 4, "unit": "rpm" }, "name": "Engine speed", "suggestedMetric": "engineSpeed"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2017"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_RADIATOR_T", "path": "Engine", "fmt": { "len": 16, "max": 55327, "mul": 27, "div": 32, "add": 32, "unit": "fahrenheit" }, "name": "Radiator temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2030"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_FUEL_TANK_LEVEL", "path": "Fuel", "fmt": { "len": 16, "max": 6549, "mul": 0.099934824, "unit": "liters" }, "name": "Fuel tank level", "suggestedMetric": "fuelTankLevel"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2071"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_FUEL_RAIL_P", "path": "Fuel", "fmt": { "len": 16, "max": 32758, "mul": 0.4998701, "unit": "kilopascal" }, "name": "Fuel rail pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2095"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_EOT_V3", "path": "Engine", "fmt": { "len": 8, "max": 290, "min": -54, "mul": 27, "div": 20, "add": -54, "unit": "fahrenheit" }, "name": "Engine oil temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2529"}, "freq": 3600,
+  "signals": [
+    {"id": "VOLVO_DPF_REGEN_CNT", "path": "Emissions", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Particulate filter regeneration count"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2961"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_EGT_PRE_CAT", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before catalyst"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2984"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_EGT_PRE_SCR", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before SCR catalyst"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "2BB8"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_FUEL_PUMP_DUTY", "path": "Fuel", "fmt": { "len": 8, "max": 100, "div": 2, "nullmax": 100.5, "unit": "percent" }, "name": "Fuel pump duty cycle"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8000"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_EXH_P_8000", "path": "Emissions", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Exhaust pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8008"}, "freq": 30,
+  "signals": [
+    {"id": "VOLVO_BARO", "path": "Climate", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Barometric pressure", "suggestedMetric": "barometricPressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8010"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_BOOST_P_ABS", "path": "Engine", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Absolute boost pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8018"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_DPF_DP", "path": "Emissions", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Particulate filter differential pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8020"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_EGT_PRE_DPF", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before particulate filter"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8022"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_CHG_AIR_T", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Charge air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8028"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_AAT_V2", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Ambient air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8030"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_CHG_AIR_T_V2", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Charge air temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8032"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_EOT_8032", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8039"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_EOT_8039", "path": "Engine", "fmt": { "len": 8, "max": 290, "min": -54, "mul": 27, "div": 20, "add": -54, "unit": "fahrenheit" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "803A"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_RADIATOR_T_803A", "path": "Engine", "fmt": { "len": 16, "max": 30719, "mul": 15, "div": 32, "unit": "celsius" }, "name": "Radiator temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8060"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_FUEL_T_8060", "path": "Engine", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Fuel temperature"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8070"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_FUEL_RAIL_P_8070", "path": "Fuel", "fmt": { "len": 16, "max": 655350, "mul": 10, "unit": "kilopascal" }, "name": "Fuel rail pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8090"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_FLI_8090", "path": "Fuel", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "liters" }, "name": "Fuel tank level", "suggestedMetric": "fuelTankLevel"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "80B4"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_FUEL_RAIL_P_80B4", "path": "Fuel", "fmt": { "len": 16, "max": 32767, "div": 2, "unit": "kilopascal" }, "name": "Fuel rail pressure"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "8E2C"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_EGT_PRE_TURBO", "path": "Emissions", "fmt": { "len": 16, "max": 6280, "min": -273, "div": 10, "add": -273.15, "unit": "celsius" }, "name": "Exhaust gas temperature before turbocharger"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "AC2E"}, "freq": 30,
+  "signals": [
+    {"id": "VOLVO_BARO_V2", "path": "Climate", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilopascal" }, "name": "Barometric pressure", "suggestedMetric": "barometricPressure"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "D900"}, "freq": 1,
   "signals": [
@@ -1552,6 +1724,10 @@
   "signals": [
     {"id": "VOLVO_DCDC_A", "path": "Electrical", "fmt": { "len": 8, "max": 25.5, "div": 10, "unit": "amps" }, "name": "DC/DC output current"}
   ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3045"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_BRAKE_VACUUM_P", "path": "Control", "fmt": { "len": 8, "max": 1.27, "div": 200, "unit": "bars" }, "name": "Brake booster vacuum"}
+  ]},
 { "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "320C"}, "freq": 60,
   "signals": [
     {"id": "VOLVO_HV_E", "path": "Battery", "fmt": { "len": 16, "max": 327.675, "div": 200, "unit": "kilowattHours" }, "name": "HV battery available energy"}
@@ -1560,13 +1736,33 @@
   "signals": [
     {"id": "VOLVO_USM_V", "path": "Electrical", "fmt": { "len": 8, "max": 21.2999, "min": 6, "mul": 0.06, "add": 6, "unit": "volts" }, "name": "Power distribution 12V voltage"}
   ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3307"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_EV_COOLANT_T", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Coolant temperature"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3376"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_AC_P_V3", "path": "Climate", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "bars" }, "name": "Air conditioning refrigerant pressure"}
+  ]},
 { "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "339D"}, "freq": 5,
   "signals": [
     {"id": "VOLVO_PLUG", "path": "Battery", "fmt": {"bix": 4, "len": 4, "max": 1, "unit": "yesno" }, "name": "Charging plug detected", "suggestedMetric": "pluggedIn"}
   ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "33AE"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_AC_CMPR_RPM_SET", "path": "Climate", "fmt": { "len": 16, "max": 65535, "unit": "rpm" }, "name": "Air conditioning compressor speed, requested"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3436"}, "freq": 1,
+  "signals": [
+    {"id": "VOLVO_AC_CMPR_RPM", "path": "Climate", "fmt": { "len": 16, "max": 65535, "unit": "rpm" }, "name": "Air conditioning compressor speed, actual"}
+  ]},
+{ "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3438"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_AC_CMPR_T", "path": "Climate", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Air conditioning compressor temperature"}
+  ]},
 { "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3451"}, "freq": 30,
   "signals": [
-    {"id": "VOLVO_RAW_7E4_3451", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw first byte of 7E4 22 3451", "description": "Captured to learn this reply's layout. Candidate: driving range."}
+    {"id": "VOLVO_RAW_7E4_3451", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Raw first byte of 7E4 22 3451", "description": "Captured to learn this reply's layout. It may be driving range."}
   ]},
 { "hdr": "7E4", "rax": "7EC", "dbg": true, "cmd": {"22": "3494"}, "freq": 10,
   "signals": [
@@ -2081,11 +2277,13 @@
   ]},
 { "hdr": "D016", "rax": "1EC6AE80", "pri": "1D", "tst": "35", "fcm1": true, "dbg": true, "cmd": {"22": "4801"}, "freq": 1,
   "signals": [
-    {"id": "VOLVO_HVBAT_ST_CHG", "path": "Battery", "fmt": { "len": 16, "max": 131, "div": 500, "unit": "percent" }, "name": "High voltage battery state of charge", "suggestedMetric": "stateOfCharge"}
+    {"id": "VOLVO_HVBAT_ST_CHG", "path": "Battery", "fmt": { "len": 16, "max": 131,     "div": 500,                     "unit": "percent" }, "name": "High voltage battery state of charge", "suggestedMetric": "stateOfCharge"},
+    {"id": "VOLVO_HVBAT_SOC",    "path": "Battery", "fmt": { "len": 16, "max": 100.002, "div": 500, "nullmax": 100.002, "unit": "percent" }, "name": "Battery state of charge",              "suggestedMetric": "stateOfCharge"}
   ]},
 { "hdr": "D016", "rax": "1EC6AE80", "pri": "1D", "tst": "35", "fcm1": true, "dbg": true, "cmd": {"22": "4802"}, "freq": 1,
   "signals": [
-    {"id": "VOLVO_HVBAT_CURRENT", "path": "Battery", "fmt": { "len": 16, "max": 655, "min": -655, "div": 50, "sign": true, "unit": "amps" }, "name": "High voltage battery current", "suggestedMetric": "tractionBatteryCurrent"}
+    {"id": "VOLVO_HVBAT_CURRENT", "path": "Battery", "fmt": { "len": 16, "max": 655,    "min": -655,    "div": 50,                 "sign": true, "unit": "amps" }, "name": "High voltage battery current", "suggestedMetric": "tractionBatteryCurrent"},
+    {"id": "VOLVO_HVBAT_I",       "path": "Battery", "fmt": { "len": 16, "max": 4915.1, "min": -1638.4, "div": 10, "add": -1638.4,               "unit": "amps" }, "name": "Battery current",              "suggestedMetric": "tractionBatteryCurrent"}
   ]},
 { "hdr": "D016", "rax": "1EC6AE80", "pri": "1D", "tst": "35", "fcm1": true, "dbg": true, "cmd": {"22": "4803"}, "freq": 5,
   "signals": [
@@ -2176,6 +2374,22 @@
   "signals": [
     {"id": "VOLVO_ACT_POWER", "path": "Engine", "fmt": { "len": 16, "max": 32767, "min": -32768, "sign": true, "unit": "kilowatts" }, "name": "Actual power"}
   ]},
+{ "hdr": "D016", "rax": "1EC6AE80", "pri": "1D", "tst": "35", "fcm1": true, "dbg": true, "cmd": {"22": "DA17"}, "freq": 5,
+  "signals": [
+    {"id": "VOLVO_HVBAT_SOC_DA17", "path": "Battery", "fmt": {"bix": 8, "len": 24, "max": 4294, "mul": 4, "div": 15625, "unit": "percent" }, "name": "HV battery state of charge, second read"}
+  ]},
+{ "hdr": "D016", "rax": "1EC6AE80", "pri": "1D", "tst": "35", "fcm1": true, "dbg": true, "cmd": {"22": "DD01"}, "freq": 30,
+  "signals": [
+    {"id": "VOLVO_BECM_ODO", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer, battery controller", "suggestedMetric": "odometer"}
+  ]},
+{ "hdr": "D016", "rax": "1EC6AE80", "pri": "1D", "tst": "35", "fcm1": true, "dbg": true, "cmd": {"22": "DD02"}, "freq": 10,
+  "signals": [
+    {"id": "VOLVO_CEM_V", "path": "Battery", "fmt": {"bix": 8, "len": 16, "max": 63.89, "mul": 39, "div": 40000, "unit": "volts" }, "name": "Central electronics supply voltage"}
+  ]},
+{ "hdr": "D016", "rax": "1EC6AE80", "pri": "1D", "tst": "35", "fcm1": true, "dbg": true, "cmd": {"22": "EE02"}, "freq": 10,
+  "signals": [
+    {"id": "VOLVO_BECM_V", "path": "Battery", "fmt": { "len": 16, "max": 65535, "unit": "millivolts" }, "name": "Battery controller supply voltage"}
+  ]},
 { "hdr": "D016", "rax": "1EC6AE80", "pri": "1D", "tst": "35", "fcm1": true, "dbg": true, "cmd": {"22": "F442"}, "freq": 5,
   "signals": [
     {"id": "VOLVO_ENG_CTRL_MODULE_SUP_V", "path": "Battery", "fmt": { "len": 16, "max": 65.53, "div": 1000, "unit": "volts" }, "name": "Control module supply voltage"}
@@ -2207,7 +2421,8 @@
   ]},
 { "hdr": "D016", "rax": "1EC6EE80", "pri": "1D", "tst": "37", "fcm1": true, "dbg": true, "cmd": {"22": "DD01"}, "freq": 30,
   "signals": [
-    {"id": "VOLVO_TOT_DIST", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Total distance"}
+    {"id": "VOLVO_TOT_DIST", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Total distance"},
+    {"id": "VOLVO_ERAD_ODO", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer, rear drive", "suggestedMetric": "odometer"}
   ]},
 { "hdr": "D016", "rax": "1EC6EE80", "pri": "1D", "tst": "37", "fcm1": true, "dbg": true, "cmd": {"22": "EE09"}, "freq": 0.25,
   "signals": [
